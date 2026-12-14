@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>工具归还</title>
+<style>*{box-sizing:border-box}body{font:17px/1.5 system-ui;background:#eff5f4;color:#15342e;margin:2rem auto;max-width:615px;padding:0 1rem}h1{font-size:28px;margin-bottom:.5em}input,button{font:inherit;border-radius:10px;padding:10px 16px}input{width:100%;border:1px solid #586e6a}button{background:#136350;color:white;border:0;cursor:pointer}button:disabled{opacity:.5}article{padding:1rem;border-radius:16px;margin:12px 0;background:white;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}strong{color:#005842}small{display:block;font-size:15px}#notice{min-height:1.5em}</style>
+<main><small>共享站 · <span id=ver></span></small><h1>工具归还</h1><label>工具编号或名称<input type=search id=filter placeholder="例如 T-04 或 电钻"></label><p role=status id=notice>正在读取…</p><section id=cards></section></main>
+<script>
+const get=s=>document.getElementById(s);
+const api=async (path,method='GET')=>{const res=await fetch('/api/'+path,{method,cache:'no-store'});if(!res.ok)throw Error(String(res.status));return res.json()};
+let state, busy=false;
+function draw(){
+ if(!state)return;
+ get('ver').textContent=state.version;get('cards').replaceChildren();
+ for(const item of state.rows.filter(t=>(t.code+t.name).toLowerCase().includes(get('filter').value.trim().toLowerCase()))){
+  const a=document.createElement('article'), title=document.createElement('b'),status=document.createElement('small');title.textContent=item.code+' · '+item.name; status.textContent=item.returned?'已归还 · 可借':'借出中';title.append(status);a.append(title);
+  if(!item.returned&&state.version==='v2'){
+   const b=document.createElement('button');b.textContent='标记归还';b.disabled=busy;b.onclick=()=>send(item);a.append(b)
+  }get('cards').append(a)
+ }if(!get('cards').childElementCount)get('cards').textContent='没有匹配的工具，请清空筛选。'
+}
+async function send(item){
+ if(busy)return;busy=true;draw();get('notice').textContent='正在核对归还状态…';let error;
+ try{await api('loans/'+item.id+'/return','PUT')}catch(e){error=e.message}
+ try{
+  state=await api('loans');const row=state.rows.find(r=>r.id===item.id);
+  get('notice').textContent=row?.returned?item.code+' 已归还，可再次借出。':error==='403'?'无归还权限。':'尚未确认归还，请重试。'
+ }catch{get('notice').textContent='结果未知，请刷新核对。'}
+ busy=false;draw();
+}
+get('filter').oninput=draw; api('loans').then(data=>{state=data;get('notice').textContent='请核对工具编号再归还。';draw()}).catch(()=>get('notice').textContent='读取失败，请刷新。')
+</script></html>
