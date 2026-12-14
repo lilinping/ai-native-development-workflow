@@ -20,7 +20,7 @@
 
 Copyable prompt:
 
-> Use ai-native-development-workflow. We are starting a tool-lending station app for volunteer staff. They struggle to find a loan and confirm it was returned. Compare two designs, then build one complete search → return → refresh path with a small frontend, API and an isolated database. Verify duplicate requests do not create duplicate records. Give me the decision, how to run it, evidence and a rollback plan. Do not publish.
+> Read `ai-native-development-workflow/SKILL.md` and the relevant guides first. If unavailable, ask for the path. Build a tool-lending station app for volunteer staff in a fresh isolated workspace; leave other repositories untouched. They struggle to find a loan and confirm it was returned. Compare two designs, then build one complete search → return → refresh path with a small frontend, API and an isolated database. Verify duplicate requests do not create duplicate records. Give me the decision, how to run it, evidence and a rollback plan. Do not publish.
 
 An existing-project prompt can instead request one unresolved stage: “Use the existing checkout and route. Reproduce the incorrect progress readback, fix that slice, test it with isolation, and leave unrelated work unchanged.”
 
@@ -44,4 +44,4 @@ cd examples/tool-return
 python3 test_pilot.py --api-only
 ```
 
-It verifies persisted readback, retries, concurrent requests and local rollback. It uses synthetic data and binds to loopback. The optional browser layer has separate requirements and the demo UI is in Simplified Chinese. A successful demo does not claim production validation, real mini-app device coverage, or automatic skill activation.
+Expected final line: `PASS: API/DB only, browser not run`. It verifies persisted readback, retries, concurrent requests and local rollback. It uses synthetic data and binds to loopback. The optional browser layer has separate requirements and the demo UI is in Simplified Chinese. A successful demo does not claim production validation, real mini-app device coverage, or automatic skill activation.
