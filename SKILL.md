@@ -4,7 +4,7 @@ description: 用于从模糊想法或现有产品待办推进软件交付。覆�
 license: MIT
 ---
 
-# AI Native 产品开发流程
+# AI Native 产品开发流程 / AI Native Development Workflow
 
 目标是把一个还不确定的产品想法，转成团队能设计、能实现、能测试、能上线并继续改进的功能。不要求重做已有设计或重复产出文档。这个技能不是某个网站的使用说明，也不是单独的验收工具。
 
@@ -32,3 +32,17 @@ license: MIT
 
 - 看 [阶段操作手册](references/playbook.md)：如何实际找功能、找设计，以及如何搭前端、写后端与测试。
 - 用 [功能工作单](references/work-sheet.md)：记录一个功能的小样板、分工与验收；末尾有跨行业例子。
+
+## English operating summary
+
+Use this skill for a new product slice or a cross-layer feature. Do not apply the entire workflow to an isolated copy edit. Start from the real checkout and route if one already exists.
+
+1. **Discover:** identify a user, the observed obstacle, one outcome and explicit non-goals. State assumptions instead of inventing evidence.
+2. **Design:** compare two interaction patterns, select one, and specify loading, empty, failure, authorization and recovery states.
+3. **Implement:** build the real UI and a shared API contract. Keep fixtures isolated and visible. Validate backend rules, permissions, migrations and writes before claiming success.
+4. **Integrate:** drive the real route through an authorized isolated service; verify one expected write, failure behavior, retry and a fresh-context readback.
+5. **Ship or rehearse:** record artifact, target, migration, rollback and readback. Publish only when authorized; keep synthetic, integrated and live evidence separate. Fold demonstrated lessons back into the existing workflow.
+
+- [Setup and copyable prompts](README.en.md)
+- [Zero to one](references/zero-to-one.en.md) and [phase playbook](references/playbook.en.md)
+- [Feature worksheet](references/work-sheet.en.md), [failure modes](references/pitfalls.en.md), [mini-app path](references/mini-app.en.md)
