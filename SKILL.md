@@ -8,6 +8,14 @@ license: MIT
 
 目标是把一个还不确定的产品想法，转成团队能设计、能实现、能测试、能上线并继续改进的功能。不要求重做已有设计或重复产出文档。这个技能不是某个网站的使用说明，也不是单独的验收工具。
 
+## 先找缺口，再选能力
+
+- 先确认真实入口、已有实现和验收；从最早一个影响交付、尚未得到可靠证据的缺口接手。下表是能力地图，不是每次都要从第 1 步跑起的固定流水线。
+- 优先复用项目自身的组件、接口、测试和工具。遇到缺口才定位该问题所需的官方资料、当前宿主能力、可复现实例或专业工具；不要求安装产品、UI、前后端、测试的一串技能，也不为已有实现重新选型。
+- 给专业工具一个明确输入、一项产出和一个验收。原项目仍是源码、变更和发布的唯一事实来源。界面验证、执行诊断和成本观察有用时再接入，不把这些工具视为默认依赖。
+- 交付后做一次小复盘：对照目标和真实结果，记录差距及原因；能迁移到别的项目时只改一处通用规则或例子，用旧行为和新行为各验一次；否则留在项目复盘。证据不足则标未知。废弃旧规则前核无活跃引用、替代通过、可回退。
+- 项目状态分开写：学习来源、仅观察、已交接未开工、原任务已开工、验收、上线。宣称接管或上线必须给相应的工程回执，不用文档更新或定时任务替代。
+
 ## 开工：确认从哪一阶段接手
 
 看现有项目的 README、实际入口、设计和 API 文档、近几次变更及现有测试。分清已有事实、待验证假设和本轮不做。现有项目在原仓、原路由、原组件上推进；新项目先搭最小真实页面和数据边界，不先铺全站。开始前写一句：谁遇到什么问题，本轮要让他做到什么，用什么结果判断。
@@ -36,6 +44,8 @@ license: MIT
 ## English operating summary
 
 Use this skill for a new product slice or a cross-layer feature. Do not apply the entire workflow to an isolated copy edit. Start from the real checkout and route if one already exists.
+
+For an existing project, find the earliest gap that could block delivery and is not backed by evidence. Use local contracts and tools first; if something is missing, look up the specific capability in official documentation or verify it with a small example. Do not require a fixed stack of specialist skills. After the result, record one portable lesson, test the revised workflow against the old behavior, and leave project-specific details in the project. Keep adoption, acceptance and release evidence separate.
 
 1. **Discover:** identify a user, the observed obstacle, one outcome and explicit non-goals. State assumptions instead of inventing evidence.
 2. **Design:** compare two interaction patterns, select one, and specify loading, empty, failure, authorization and recovery states.
