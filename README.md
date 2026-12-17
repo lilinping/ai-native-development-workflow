@@ -1,6 +1,74 @@
-# AI Native 产品开发流程技能
+# AI Native Development Workflow
 
-[English](README.en.md) · [技能入口](SKILL.md) · [MIT 许可证](LICENSE)
+[简体中文](#simplified-chinese) · [Agent instructions](SKILL.md) · [MIT license](LICENSE)
+
+**For a brand-new project or a cross-layer feature.** This skill turns a product idea into a small, verifiable release: discover a real user problem, find and compare design patterns, implement one frontend/backend slice, test the contract and persisted result, and verify the release and rollback. It is not a website walkthrough or a checklist that requires every phase for a one-line fix.
+
+## Why this project exists
+
+AI can build a convincing interface while leaving permissions, retries, persistent state and rollback untested. The useful unit of work here is **one user action that still works after refresh**, not a batch of generated files. The skill is a set of instructions and references for an agent, not an application framework, a deployment service, or a replacement for the team's judgment.
+
+**Which guide should I use?**
+
+- **A new product:** Use the zero-to-one guide to identify a user problem, compare designs and choose the smallest complete workflow.
+- **An existing bug or feature:** Give the agent a route and a failing behavior. Ask for a reproduction and a targeted fix; keep unrelated code as it is.
+- **A release:** Ask for the exact build, one authoritative post-release readback and a rollback point. Without deploy permission, stop at the preview or rehearsal.
+- **A mini app:** Separate ordinary browser layout checks from deployment inside the actual host and real device acceptance.
+
+## What developers can verify today
+
+The tool-return example compares a read-only version and a write-enabled version against the same isolated database. The included API/DB test checks a real write, refresh readback, a concurrent repeat, and whether a viewer is prevented from writing. An optional browser path checks the actual UI separately. This is not evidence that a production deployment or automatic skill discovery works in every host.
+
+**Next milestone:** document host-specific installation and device results separately, with a reproduction for each supported host. Do not infer those results from a successful API-only run.
+
+## 1. Install or reference the skill
+
+- **Clone:** run `git clone https://github.com/lilinping/ai-native-development-workflow.git`, or clone through your Git client.
+- **Download ZIP:** unzip it, then rename `ai-native-development-workflow-main` to `ai-native-development-workflow`.
+- Place that **one** folder in the skills directory configured for your host, or hand its path to the agent explicitly. The expected layout is `<skills-dir>/ai-native-development-workflow/SKILL.md`. There should be no extra enclosing folder.
+- Start your task by referencing `ai-native-development-workflow` and asking the agent to actually read the packaged `SKILL.md` and the relevant guide. Do not assume automatic discovery has been tested. If your host has no skill loader, explicitly give the agent the checked-out file paths.
+
+## 2. Give the agent four inputs
+
+1. **Who and what:** target user, task they struggle with, and how you will know it succeeded.
+2. **Starting point:** empty repo or exact existing repo and route; mention any constraints or work already done.
+3. **Environment:** which fixtures, disposable account/database, preview and release target are available or permitted. No deploy by default.
+4. **Desired handoff:** e.g. working vertical slice, test evidence, version ID, and what still cannot be verified.
+
+Copyable prompt:
+
+> Read `ai-native-development-workflow/SKILL.md` and the relevant guides first. If unavailable, ask for the path. Build a tool-lending station app for volunteer staff in a fresh isolated workspace; leave other repositories untouched. They struggle to find a loan and confirm it was returned. Compare two designs, then build one complete search → return → refresh path with a small frontend, API and an isolated database. Verify duplicate requests do not create duplicate records. Give me the decision, how to run it, evidence and a rollback plan. Do not publish.
+
+An existing-project prompt can instead request one unresolved stage: “Use the existing checkout and route. Reproduce the incorrect progress readback, fix that slice, test it with isolation, and leave unrelated work unchanged.”
+
+## 3. Know what to expect
+
+| Phase | Handoff |
+| --- | --- |
+| Discovery and design | Evidence or stated assumptions; one user outcome; two design options; chosen slice, empty/error/retry states and non-goals |
+| Frontend and backend | One genuine route; a shared request/response contract; authorization and write rules; an explicit fixture vs. real test environment |
+| Test and integrate | Evidence from actual UI, API and database readback; negative cases and retry; what was synthetic, integrated or unverified |
+| Release and follow-up | Build identifier, known rollback point, public or preview readback **only if authorized**, and one useful measurement after release |
+
+Start with [Zero to one](references/zero-to-one.en.md), use the [playbook](references/playbook.en.md) and [feature worksheet](references/work-sheet.en.md) as needed, and consult [pitfalls](references/pitfalls.en.md) only for risks in the current slice. For mini apps, use [host-aware development](references/mini-app.en.md); mobile browser emulation is not a device test inside the real host.
+
+## 4. Try the runnable example
+
+The [tool-return walkthrough](examples/tool-return/RUN.en.md) includes [discovery and two design options](examples/tool-return/PLAN.en.md), a local frontend, an API and SQLite. Use Python 3.10+ with SQLite:
+
+```bash
+cd examples/tool-return
+python3 test_pilot.py --api-only
+```
+
+Expected final line: `PASS: API/DB only, browser not run`. It verifies persisted readback, retries, concurrent requests and local rollback. It uses synthetic data and binds to loopback. The optional browser layer has separate requirements and the demo UI is in Simplified Chinese. A successful demo does not claim production validation, real mini-app device coverage, or automatic skill activation.
+
+---
+
+<a id="simplified-chinese"></a>
+## 简体中文：AI Native 产品开发流程技能
+
+[English](#ai-native-development-workflow) · [技能入口](SKILL.md) · [MIT 许可证](LICENSE)
 
 **从零做一个能用的产品，或改好现有产品的一条功能。** 从找需求、找设计开始，走到前端、后端、联调、测试、发布和回退。不是 SpeakGo 操作指南，也不要求一行文案改动走全套流程。
 
