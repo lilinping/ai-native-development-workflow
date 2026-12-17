@@ -34,7 +34,7 @@ After each delivery: **observe the result → explain the gap → change the sma
 | Project or example | Status | What this establishes |
 | --- | --- | --- |
 | SpeakGo | Existing project and source of delivery lessons | Its real product work informs the end-to-end process. This is not a claim that this package automatically runs or deploys SpeakGo. |
-| SpeakGo video workflow | Observation and learning only | The project contributes workflow and acceptance lessons; no claim of public access, operational control, or transfer of the private skill. |
+| SpeakGo Video Workflow | Owner-confirmed handoff, Dec 17; existing workflow has execution evidence | A cross-domain adoption case spanning brief, production, review, delivery and post-release observation. The project already runs its own workflow; a first change attributable to AI Native is not yet verified. No private implementation is published. |
 | Tool-return example | Runnable teaching fixture | Demonstrates API/database readback, retry and rollback in isolation. It is not a project takeover. |
 
 Mark a project **taken on** only when an authorized workflow has actually started work on the original project and produced a concrete first-step receipt. Add the date, scope and acceptance evidence without exposing private inputs or telemetry. If a handoff is confirmed but no work has run, say **handed off**; don't count it as an adoption or release.
@@ -102,7 +102,7 @@ Expected final line: `PASS: API/DB only, browser not run`. It verifies persisted
 
 每轮交付后：**观察真实结果 → 找出差距 → 只完善能复用的那一段 → 对照旧做法复验**。只对单项目有用的规则留在原项目；没有证据就不往通用技能里加。后台操作用来验证界面，Doctor 诊断执行卡点，Lab 记录验收、返工和成本。它们不是一串必须安装的依赖。
 
-**本周（12 月 14–20 日）**：SpeakGo 是已有实战与经验来源；SpeakGo 视频工作流已纳入观察，不等于接管制作；工具归还是隔离教学示例。新项目只有原项目出现实际执行回执才记「已接管」，发布另记。
+**本周（12 月 14–20 日）**：SpeakGo 是已有实战与经验来源；SpeakGo Video Workflow 已于 12 月 17 日确认接手范围，原流程有执行记录，首个能归因给 AI Native 的实际改动仍待核验；工具归还是隔离教学示例。新项目只有原项目出现实际执行回执才记「已接管」，发布另记。
 
 ## 1. 怎么安装和调用
 
