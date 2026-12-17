@@ -15,6 +15,30 @@ AI can build a convincing interface while leaving permissions, retries, persiste
 - **A release:** Ask for the exact build, one authoritative post-release readback and a rollback point. Without deploy permission, stop at the preview or rehearsal.
 - **A mini app:** Separate ordinary browser layout checks from deployment inside the actual host and real device acceptance.
 
+## One workflow, not a skill stack
+
+The project replaces the need to assemble a fixed bundle of product, UI, frontend, backend, and QA skills. Give it the problem and the existing project. It starts where the evidence runs out, reads local conventions first, and looks up only the missing capability in official docs, compatible tools, or a focused example. Specialists are optional and invoked for a specific gap; they do not own the whole feature or redefine its acceptance criteria.
+
+After each delivery: **observe the result → explain the gap → change the smallest reusable part of the workflow → compare against the old behavior**. Keep lessons that transfer to another project. Leave one-off stack choices in that project. Retire an old rule only when callers no longer need it, the replacement passes a regression, and rollback is available. Research, adoption, acceptance, and deployment are different states.
+
+### How the other capabilities fit
+
+- **AI Native** owns the software outcome, from the user problem through verification and handoff. The existing project remains the source of truth.
+- **Background UI Workflow** is an optional adapter for observing and checking real interfaces; a simulated run is not proof of non-interference on a desktop.
+- **Codex Latency Doctor** helps diagnose execution stalls; it is not proof of better model performance or faster reconnects.
+- **Constructor Lab** can compare acceptance evidence, rework and cost across workflows; it does not decide what a product should ship.
+- Video production may contribute a sanitized outcome or acceptance lesson. Its private workflow and materials are not part of this package.
+
+### Adoption log · Dec 14–20, 2026
+
+| Project or example | Status | What this establishes |
+| --- | --- | --- |
+| SpeakGo | Existing project and source of delivery lessons | Its real product work informs the end-to-end process. This is not a claim that this package automatically runs or deploys SpeakGo. |
+| SpeakGo video workflow | Observation and learning only | The project contributes workflow and acceptance lessons; no claim of public access, operational control, or transfer of the private skill. |
+| Tool-return example | Runnable teaching fixture | Demonstrates API/database readback, retry and rollback in isolation. It is not a project takeover. |
+
+Mark a project **taken on** only when an authorized workflow has actually started work on the original project and produced a concrete first-step receipt. Add the date, scope and acceptance evidence without exposing private inputs or telemetry. If a handoff is confirmed but no work has run, say **handed off**; don't count it as an adoption or release.
+
 ## What developers can verify today
 
 The tool-return example compares a read-only version and a write-enabled version against the same isolated database. The included API/DB test checks a real write, refresh readback, a concurrent repeat, and whether a viewer is prevented from writing. An optional browser path checks the actual UI separately. This is not evidence that a production deployment or automatic skill discovery works in every host.
@@ -71,6 +95,14 @@ Expected final line: `PASS: API/DB only, browser not run`. It verifies persisted
 [English](#ai-native-development-workflow) · [技能入口](SKILL.md) · [MIT 许可证](LICENSE)
 
 **从零做一个能用的产品，或改好现有产品的一条功能。** 从找需求、找设计开始，走到前端、后端、联调、测试、发布和回退。不是 SpeakGo 操作指南，也不要求一行文案改动走全套流程。
+
+### 一套流程，按需补能力
+
+产品、UI、前端、后端、测试不是五套要先装齐的技能。先在原项目里找用户目标、已有做法和验收缺口；缺啥才查官方资料、调用现成工具或找一个小例子验证。专业工具各做擅长的一步，最终交付还由同一条流程负责。
+
+每轮交付后：**观察真实结果 → 找出差距 → 只完善能复用的那一段 → 对照旧做法复验**。只对单项目有用的规则留在原项目；没有证据就不往通用技能里加。后台操作用来验证界面，Doctor 诊断执行卡点，Lab 记录验收、返工和成本。它们不是一串必须安装的依赖。
+
+**本周（12 月 14–20 日）**：SpeakGo 是已有实战与经验来源；SpeakGo 视频工作流已纳入观察，不等于接管制作；工具归还是隔离教学示例。新项目只有原项目出现实际执行回执才记「已接管」，发布另记。
 
 ## 1. 怎么安装和调用
 
