@@ -36,7 +36,7 @@ license: MIT
 - 小程序走 [宿主内开发、真机与发布](references/mini-app.md)。先确认宿主、入口与环境映射；做 Web 页面不自动进入这一分支。
 
 - 新项目从 [从零启动](references/zero-to-one.md) 开始：技术取舍、环境与首个功能、掌握实际所用工具。
-- 按 [踩坑与验证](references/pitfalls.md) 查这次的风险；以相关证据替代重复的文档检查。
+- 按 [踩坑与验证](references/pitfalls.md) 查这次的风险；以相关证据替代重复的文档检查。上传或部署需要凭据时，先检查传参和异常日志是否会暴露凭据。
 
 - 看 [阶段操作手册](references/playbook.md)：如何实际找功能、找设计，以及如何搭前端、写后端与测试。
 - 用 [功能工作单](references/work-sheet.md)：记录一个功能的小样板、分工与验收；末尾有跨行业例子。
@@ -51,7 +51,7 @@ For an existing project, find the earliest gap that could block delivery and is 
 2. **Design:** compare two interaction patterns, select one, and specify loading, empty, failure, authorization and recovery states.
 3. **Implement:** build the real UI and a shared API contract. Keep fixtures isolated and visible. Validate backend rules, permissions, migrations and writes before claiming success.
 4. **Integrate:** drive the real route through an authorized isolated service; verify one expected write, failure behavior, retry and a fresh-context readback.
-5. **Ship or rehearse:** record artifact, target, migration, rollback and readback. Publish only when authorized; keep synthetic, integrated and live evidence separate. Fold demonstrated lessons back into the existing workflow.
+5. **Ship or rehearse:** record artifact, target, migration, rollback and readback. Before authenticated uploads or deployments, check arguments and error logs for credential exposure using the [failure modes](references/pitfalls.en.md). Publish only when authorized; keep synthetic, integrated and live evidence separate. Fold demonstrated lessons back into the existing workflow.
 
 - [Setup and copyable prompts](README.en.md)
 - [Zero to one](references/zero-to-one.en.md) and [phase playbook](references/playbook.en.md)
