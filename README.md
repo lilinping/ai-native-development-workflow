@@ -4,6 +4,14 @@
 
 **For a brand-new project or a cross-layer feature.** This skill turns a product idea into a small, verifiable release: discover a real user problem, find and compare design patterns, implement one frontend/backend slice, test the contract and persisted result, and verify the release and rollback. It is not a website walkthrough or a checklist that requires every phase for a one-line fix.
 
+## Can you still tap the same spot?
+
+Note the center of **Check answer**, type, then tap the original spot. Finding the button by label again misses the bug.
+
+In local Chrome touch emulation (320 × 480), the button jumped up **30.25 CSS px** and the tap logged “used a hint.” Keeping the instructions visible cut the shift to **0 px**. The same tap opened answer review.
+
+![A fixed tap hits the hint button before the fix and opens answer review afterward.](docs/same-tap-en.gif)
+
 ## A release you can reproduce
 
 Give the agent a user outcome, for example “When I return tool T-04, I want the next person to see it as available, even if my first request timed out.” Read the [acceptance plan](examples/tool-return/PLAN.md) and [run instructions](examples/tool-return/RUN.md).
