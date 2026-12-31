@@ -1,9 +1,11 @@
 # AI Native Development Workflow
 
-**AI Native gives a coding assistant one skill for building a product, from choosing the first feature to verifying a release.** It works backward from one user task, so you don’t have to write separate skills for design, frontend and backend development, UI testing and deployment.
+**AI Native is a skill that helps a coding assistant design, build and test product features.**
 
-- **Starting a product?** Describe the user and the problem. The assistant [chooses a first feature](references/zero-to-one.en.md), compares designs and connects the UI to the backend so you can try the whole task.
-- **Taking over a project?** Point it to the code and the screen users open. It reproduces the problem, reuses existing components and APIs, and tests the fix through that screen. After an approved release, it repeats the task in production.
+When building SpeakGo, we didn’t want to write separate skills for UI design, frontend and backend development, UI testing and deployment, or explain the same requirement at every handoff. One assistant studies the project and works backward from the user’s goal to decide what actions to offer and what data to save. It then builds the feature and tries it from the same screen a user would open.
+
+- **Starting from scratch?** Describe the user and the problem. The assistant [chooses a first feature](references/zero-to-one.en.md), compares designs and connects the frontend to the backend so you can try it.
+- **Taking over a project?** Point to the code and the screen users open. Specify what can change. The assistant reproduces the problem, reuses existing components and APIs, and tests the same action on both builds. After an approved release, it repeats the task in production.
 
 [简体中文](README.zh-CN.md) · [Use the skill](SKILL.md) · [Detailed guide](README.en.md) · [Project results](#projects-that-used-the-workflow) · [Release history](https://github.com/lilinping/ai-native-development-workflow/releases) · [MIT license](LICENSE)
 
@@ -14,11 +16,11 @@
 
 ## Projects that used the workflow
 
-| Project | What AI Native helped the team do | Verified result |
+| Project | What users needed | What we verified with AI Native |
 | --- | --- | --- |
-| [SpeakGo English lesson](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult) | Learners could open the lesson but had no way to join or decline. We traced this to an old page loading new lesson code and restored the matching page. | The choice worked on **2/2** layouts, up from **0/2** in local mobile and desktop tests. |
-| [Video Skill Studio](https://video.morain.xin/#works) | Staff needed to know where a client selected a film. We checked the source in the request, database, inquiry screen and CSV export. | All four agreed in **12/12** local cases, up from **0/12**. A later review matched **23/23** files and caught an older package missing one server file. |
-| [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0) | We compared two packages with the same version number. One omitted the first line of a Python decorator when reading code. | The same checks went from **2/3** to **3/3** passing. The published package matched the verified build at `9d2bb83`. |
+| [Video Skill Studio](https://video.morain.xin/#works) | Staff needed to see where a client selected a film, both in the inquiry and in the CSV export. | We compared the request, stored record, inquiry details and CSV against the original selection. All four agreed in **12/12** local test cases, up from **0/12**. In a separate handoff, **23/23** files matched. Only the version of `server.js` differed in the older package. |
+| [SpeakGo English lesson](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult) | Learners needed to choose whether to join a lesson. | In a local test we deliberately paired an old page with new lesson code. Both mobile and desktop returned HTTP 200. The choice appeared on **0/2** layouts with the old page and **2/2** with the matching page. |
+| [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0) | Developers needed to read a Python definition including the first line of its decorator. | We independently checked two packages with the same version number. The first omitted a line. The fix raised the number of passing checks from **2/3** to **3/3**. The published package matched the verified build at `9d2bb83`. |
 
 ## 1. Install or reference the skill
 
