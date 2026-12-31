@@ -1,6 +1,6 @@
 # AI Native Development Workflow
 
-[简体中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [MIT license](LICENSE)
+[Current guide and runnable example](README.md) · [简体中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [MIT license](LICENSE)
 
 **For a brand-new project or a cross-layer feature.** This skill turns a product idea into a small, verifiable release: discover a real user problem, find and compare design patterns, implement one frontend/backend slice, test the contract and persisted result, and verify the release and rollback. It is not a website walkthrough or a checklist that requires every phase for a one-line fix.
 
