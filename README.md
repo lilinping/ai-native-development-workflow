@@ -1,8 +1,9 @@
 # AI Native Development Workflow
 
-**AI Native gives a coding assistant one skill to take a product feature from design to a verified release.** Tell it what a user needs to do. It reads the existing project and works backward from that goal to design the interface, implement the frontend and backend, and run UI tests. After an authorized release, it repeats the task in production.
+**AI Native gives a coding assistant one skill for building a product, from choosing the first feature to verifying a release.** It works backward from one user task, so you don’t have to write separate skills for design, frontend and backend development, UI testing and deployment.
 
-We built this workflow while maintaining SpeakGo. A page and its API could both respond successfully while learners still couldn't choose whether to join a lesson. Checking the same user action at each stage catches gaps between components. You don't have to write a separate skill for each step.
+- **Starting a product?** Describe the user and the problem. The assistant [chooses a first feature](references/zero-to-one.en.md), compares designs and connects the UI to the backend so you can try the whole task.
+- **Taking over a project?** Point it to the code and the screen users open. It reproduces the problem, reuses existing components and APIs, and tests the fix through that screen. After an approved release, it repeats the task in production.
 
 [简体中文](README.zh-CN.md) · [Use the skill](SKILL.md) · [Detailed guide](README.en.md) · [Project results](#projects-that-used-the-workflow) · [Release history](https://github.com/lilinping/ai-native-development-workflow/releases) · [MIT license](LICENSE)
 
@@ -15,9 +16,9 @@ We built this workflow while maintaining SpeakGo. A page and its API could both 
 
 | Project | What AI Native helped the team do | Verified result |
 | --- | --- | --- |
-| [SpeakGo English lesson](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult) | Reproduce the missing choice on the learner's screen and trace it to an older page loading new lesson code. | Restoring the matching page brought the choice back on **2/2** layouts, up from **0/2** in local mobile and desktop tests. |
-| [Video Skill Studio](https://video.morain.xin/#works) | Trace where a client selected a film through the request, database, staff view and CSV export. | All four agreed in **12/12** local cases, up from **0/12**. A later review matched **23/23** files and caught an older package missing one server file. |
-| [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0) | Compare two packages with the same version number. One omitted the first line of a Python decorator when reading code. | The same checks went from **2/3** to **3/3** passing. The published package matched the verified build at `9d2bb83`. |
+| [SpeakGo English lesson](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult) | Learners could open the lesson but had no way to join or decline. We traced this to an old page loading new lesson code and restored the matching page. | The choice worked on **2/2** layouts, up from **0/2** in local mobile and desktop tests. |
+| [Video Skill Studio](https://video.morain.xin/#works) | Staff needed to know where a client selected a film. We checked the source in the request, database, inquiry screen and CSV export. | All four agreed in **12/12** local cases, up from **0/12**. A later review matched **23/23** files and caught an older package missing one server file. |
+| [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0) | We compared two packages with the same version number. One omitted the first line of a Python decorator when reading code. | The same checks went from **2/3** to **3/3** passing. The published package matched the verified build at `9d2bb83`. |
 
 ## 1. Install or reference the skill
 
@@ -37,7 +38,7 @@ Describe the user's task, the starting project, the permitted scope and the resu
 
 | Starting point | What the assistant does | What you can verify |
 | --- | --- | --- |
-| New product | [Choose one user action](references/zero-to-one.en.md) and compare designs. | Why the design fits and what users see on first use, while loading and after an error. |
+| New product | Design the steps a first-time user will take. | Why the design fits and what users see on first use, while loading and after an error. |
 | Existing product | Identify the active version and reproduce the first failure on the user's screen. | What triggers the problem and which features must keep working. |
 | Frontend and backend | [Trace the action](references/work-sheet.en.md) through the UI, API, permissions and database. | What was saved and whether the record survives a reload and a new session. |
 | UI tests and recovery | [Reproduce the failure](references/pitfalls.en.md) on both builds. Check the original record before a retry. | Results for normal use and failures, including missing or duplicate writes. |
