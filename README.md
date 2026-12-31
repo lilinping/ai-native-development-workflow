@@ -13,7 +13,34 @@
 
 [Detailed guide](README.en.md) · [Release history](https://github.com/lilinping/ai-native-development-workflow/releases) · [MIT license](LICENSE)
 
-**Example from a tool library.** A volunteer marks drill **T-04** as returned. The server saves the return, but both the confirmation and the first status check fail. The volunteer can check again without submitting another return. After a refresh the drill shows as available, and the database holds one receipt.
+## When a return is saved but the screen says “unknown”
+
+A volunteer marks drill **T-04** as returned. Can they check whether it went through without submitting the return twice?
+
+We ran the [tool counter](examples/tool-return/) once per revision in a **375 × 620** headless Chrome window, each time with a fresh local SQLite database and fictional inventory. We used Tab and Enter to submit as staff, let the server save the return (HTTP 201), then dropped the reply and blocked the first follow-up GET.
+
+| At the moment the result was unknown | [Before · bf284a1](https://github.com/lilinping/ai-native-development-workflow/blob/bf284a1efaa88dc6531ec7d9487e09b15d3666d0/examples/tool-return/index.html) | [After · 6aa189d](https://github.com/lilinping/ai-native-development-workflow/blob/6aa189d1374fc11810a4767ef01a71ffb1f0d859/examples/tool-return/index.html) |
+| --- | --- | --- |
+| Runs that allowed another submission | 1 of 1 | 0 of 1 |
+| PUT requests sent | 1 | 1 |
+| Receipts in SQLite | 1 | 1 |
+| Next step on screen | Refresh the page. The return button was still enabled. | **只查归还结果** (check return status). The return button was disabled. |
+
+The test stopped before a second submission on the old page. On the fixed page, the volunteer's check sent **one GET and no additional PUT**. A reload and a separate desktop browser session both showed T-04 available. SQLite still held one receipt. This local check used simulated roles and did not test production authentication.
+
+## Can you still tap the same spot?
+
+A separate exercise screen shows why the test needs to follow the user's finger. In **320 × 480** Chrome touch emulation, we recorded the center of **写好了，对照一下** (check answer), typed a sentence, then tapped that original point. Looking up the button again by its label would have followed it to its new position.
+
+| At the same tap position | Before | After |
+| --- | --- | --- |
+| Instructions after typing | Disappeared | Stayed visible |
+| Button movement | Up 30.25 CSS pixels | 0 CSS pixels |
+| Result of the tap | Marked “used a hint” | Opened answer review |
+
+![A fixed tap incorrectly records a hint before the layout fix and opens answer review afterward](docs/same-tap-en.gif)
+
+This comparison covers the illustrated tap in browser emulation. It does not measure how often people mistap on phones.
 
 ## Try the tool counter
 
@@ -76,12 +103,6 @@ Specify the user outcome, starting project and version, permitted environment, a
 | Can we ship this change? | [Playbook](references/playbook.en.md) | Fresh readback, exact build and rollback point |
 | Why did the last fix miss it? | [Pitfalls](references/pitfalls.en.md) | A repeatable check that fails on the old behavior |
 | Does it work inside the target mini app? | [Host and device checks](references/mini-app.en.md) | Results from the actual host and device, separated from browser emulation |
-
-## Can you still tap the same spot?
-
-An API check misses a moving button. In a separate 320 × 480 Chrome touch simulation, the tester saved the center of **Check answer**, typed, then tapped the original point. When the instructions disappeared, the button moved up 30.25 CSS pixels and the tap requested a hint. Keeping the instructions in place reduced the movement to zero and opened answer review.
-
-![A fixed tap hits a hint before the layout fix and opens answer review afterward](docs/same-tap-en.gif)
 
 ## What counts as a release?
 
