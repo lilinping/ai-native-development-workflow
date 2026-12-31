@@ -1,23 +1,32 @@
 # AI Native Development Workflow
 
-**Tell AI Native what your product does and what you want people to be able to do.** With one skill, your coding assistant reads the existing project, works backward from that goal to design the interface, builds the frontend and backend, runs tests and verifies the result in the product.
+**Tell AI Native what product you want to build and what people should be able to do.** This single skill guides a coding assistant through understanding the project, designing the interface, implementing the frontend and backend, testing the change and checking the result after an authorized release.
+
+[SpeakGo English](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult) · [Video Skill Studio](https://video.morain.xin/#works) · [Codex Doctor](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0) · [What changed in each project](#projects-that-used-the-workflow)
+
+While maintaining SpeakGo, we saw how a page, an API and a test could each work on their own while a user still couldn’t finish a task. AI Native keeps the same definition of success across those steps. The assistant uses the project’s own components, services and tools, so you don’t have to write a separate skill for each job.
 
 [简体中文](README.zh-CN.md) · [Use the skill](SKILL.md) · [Detailed guide](README.en.md) · [Release history](https://github.com/lilinping/ai-native-development-workflow/releases) · [MIT license](LICENSE)
+
+| Your starting point | How the assistant works | What you get |
+| --- | --- | --- |
+| A new idea | [Choose one user action](references/zero-to-one.en.md), compare designs and plan what the interface shows before, during and after an error. | A design decision and the first feature you can try. |
+| An existing product | Find the version in use, open the actual screen and reproduce the problem before changing code. | The first failing step, the scope of the fix and what stays intact. |
+| Implementation and testing | [Trace the action](references/work-sheet.en.md) through the frontend, API, permissions and database. Reload saved records and check the original before a retry. | Working code and test results for normal use and failures. |
+| Delivery | [Verify the version](references/playbook.en.md) and repeat the user task in the approved environment. | The build, observed results, remaining gaps and a way to roll back. |
 
 <a id="why-this-project-exists"></a>
 <a id="one-workflow-not-a-skill-stack"></a>
 <a id="how-the-other-capabilities-fit"></a>
 <a id="adoption-log--dec-1420-2026"></a>
 
-**[SpeakGo · Only One Cookie](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult)** — Can a learner decide whether to join the lesson? The live page offers that choice. At handoff, we used AI Native to check the page that loads the lesson as well as the updated code. In a local replay, pairing the new code with the old page gave HTTP 200 on both mobile and desktop but showed the choice in **0/2** layouts. Restoring the matching page brought it back in **2/2**.
+## Projects that used the workflow
 
-**[AI Video Studio · sample films](https://video.morain.xin/#works)** — Can staff tell which film a client chose and where they found it? Open the gallery and look for the two parts of *The Third Call at the Ferry*. The form needed to carry the selection into the request, the server had to save it, and staff needed the same information in the inquiry and CSV export. In the same desktop and mobile tests, all four agreed on the source in **0/12** cases before the fix and **12/12** afterward. At the next handoff, AI Native matched **23/23** files and rejected an older package that differed by one server file. These checks used local builds and test inquiries. The public gallery lets you see the starting point.
-
-**[Codex Latency Doctor · v0.12.0](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0)** — Two packages carried the same version number. The first missed the opening line of a Python decorator. An independent reviewer used AI Native to match the package to its tests. The first build passed **2/3** decorator cases, the fix passed **3/3**, and the published package matched the corrected build at `9d2bb83`.
-
-The workflow grew out of building and maintaining SpeakGo. It works for new products too. You can start with one skill and keep your existing release process.
-
-[Choose one user action](references/zero-to-one.en.md) and compare designs. [Trace that action](references/work-sheet.en.md) through the interface, API and database, then reload to check the saved record. If a reply goes missing, check the original record before a retry. [Verify the release](references/playbook.en.md) where people will use it and keep a version you can restore.
+| Project | What went wrong | What changed |
+| --- | --- | --- |
+| [SpeakGo English lesson](https://eng.speak-go.com/learn/videos/bilibili-bv1h9s36aeg5?trial=adult) | The lesson loaded, but learners couldn’t choose whether to join. | Restoring the page that matched the feature brought the choice back on **2/2** layouts, up from **0/2** in local tests. |
+| [Video Skill Studio](https://video.morain.xin/#works) | The team lost track of where a client selected a film. | The request, saved inquiry, staff view and export agreed in **12/12** local tests, up from **0/12**. A later handoff matched **23/23** files and caught an older package. |
+| [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor/releases/tag/v0.12.0) | Two builds had the same version number, but one dropped a line when reading source code. | The same checks went from **2/3** to **3/3** passing. The published package matched the verified build at `9d2bb83`. |
 
 ## 1. Install or reference the skill
 
@@ -25,13 +34,13 @@ The workflow grew out of building and maintaining SpeakGo. It works for new prod
 git clone https://github.com/lilinping/ai-native-development-workflow.git
 ```
 
-Ask your coding assistant to read [SKILL.md](SKILL.md) directly. If your tool supports installed skills, you can also place the folder in its skills directory. Check that the path ends in `ai-native-development-workflow/SKILL.md` with no extra enclosing folder. Automatic discovery depends on your tool. The example also runs independently.
+Ask your coding assistant to read [SKILL.md](SKILL.md) directly. If your tool supports installed skills, you can also place the folder in its skills directory. Check that the path ends in `ai-native-development-workflow/SKILL.md` with no extra enclosing folder. Automatic discovery depends on your tool.
 
 ## 2. Give the agent four inputs
 
-Tell the assistant who needs to do what, which project and version to start from, where it may make changes and what you want to see before accepting the work. Try this request in an isolated checkout.
+Describe who needs to do what, the project to start from, where the assistant can make changes and what would count as success. Give any constraints you already know. The assistant can find existing conventions in the project.
 
-> Read `ai-native-development-workflow/SKILL.md`. We run a video studio. When a client switches from the first sample film to the second, staff should see the second film in both the inquiry and the exported spreadsheet. Use a local copy of this branch and test inquiries. Preserve existing changes. Check the result after reopening the record and show how to roll back.
+> Read `ai-native-development-workflow/SKILL.md`. Start from the current project and the outcome I described. Check the existing behavior, implement the change and test it from the user’s screen. Keep unrelated changes intact. Report what passed, what is still unknown and how to roll back. Stop before deployment.
 
 ## 3. Know what to expect
 
@@ -49,53 +58,26 @@ For a production release, identify the approved destination and deployed build, 
 
 ### Reusing a lesson
 
-If a bug could recur in another project, turn it into a check that fails on the old version. Make the smallest useful change to the shared workflow and run the same check again. Keep decisions specific to one product in that product’s repository.
+When a fix could apply elsewhere, save the test that exposed the problem. Check that it fails on the earlier version and passes on the corrected version. Keep product-specific decisions in the product repository.
 
-Before retiring a rule, find out where it is used, verify its replacement and keep a way back. When you share a fix, record separately whether another team used it and whether it reached production.
-
-## Can you still tap the same spot?
-
-A student types an answer and reaches for **写好了，对照一下** (check answer). As the instructions disappear, another button moves under their finger. A test that looks up the answer button by name would follow it to its new position and miss the problem.
-
-On this separate exercise page, we used **320 × 480** Chrome touch emulation. We recorded the center of the answer button before typing, entered a sentence and tapped the original point in both versions.
-
-| At the same tap position | Before | After |
-| --- | --- | --- |
-| Instructions after typing | Disappeared | Stayed visible |
-| Button movement | Up 30.25 CSS pixels | 0 CSS pixels |
-| Result of the tap | Marked “used a hint” | Opened answer review |
-
-![A fixed tap incorrectly records a hint before the layout fix and opens answer review afterward](docs/same-tap-en.gif)
-
-This comparison covers the illustrated tap in browser emulation. It does not measure how often people mistap on phones.
-
+<a id="can-you-still-tap-the-same-spot"></a>
 <a id="when-a-return-is-saved-but-the-screen-says-unknown"></a>
 <a id="try-the-tool-counter"></a>
 <a id="a-release-you-can-reproduce"></a>
 <a id="4-try-the-runnable-example"></a>
 <a id="what-developers-can-verify-today"></a>
-## Reproduce the failure and rollback
+<a id="reproduce-the-failure-and-rollback"></a>
 
-This [local regression test](examples/tool-return/) uses simulated roles. We dropped a successful HTTP 201 reply and blocked the first lookup in **375 × 620** headless Chrome, once per build with a fresh SQLite database. Runs that still allowed a second submission fell from [**1 of 1** before](https://github.com/lilinping/ai-native-development-workflow/blob/bf284a1efaa88dc6531ec7d9487e09b15d3666d0/examples/tool-return/index.html) to [**0 of 1** after](https://github.com/lilinping/ai-native-development-workflow/blob/6aa189d1374fc11810a4767ef01a71ffb1f0d859/examples/tool-return/index.html). Both runs sent one PUT and saved one record. The fixed page recovered with **one GET and no additional PUT**. A reload and a second session agreed. [Pending state](docs/check-return.png) · [Confirmed state](docs/return-saved.png)
+<details>
+<summary>Technical checks for page loading, touch input and data recovery</summary>
 
-Use Python 3.10 or newer with SQLite. Start in the repository root and choose a fresh database filename.
+- SpeakGo lesson. In a local test, the old page with the new code returned HTTP 200 on mobile and desktop. The choice appeared in **0/2** layouts, then **2/2** after restoring the matching page.
+- [Answer screen recording](docs/same-tap-en.gif). In Chrome touch emulation at **320 × 480**, tapping the original button position after typing opened answer review instead of recording a hint. Button movement fell from **30.25 to 0 CSS pixels**. This check covers one position in a browser.
+- Local write recovery test. In headless Chrome at **375 × 620** with a fresh SQLite database per build, the test dropped the HTTP 201 response and blocked the first lookup. The page allowed resubmission before the fix (**1 of 1** runs) and blocked it afterward (**0 of 1** allowed). Each build sent one PUT and stored one record. The fixed build confirmed it with one GET and no additional PUT. A reload and a second session agreed.
+- Concurrency, permissions and rollback. Two concurrent requests returned HTTP 201 and 200 with just one record saved. A read-only role received HTTP 403 and added zero records. Rolling back to v1 preserved all three test records. Retrying on v2 created no duplicate.
 
-```sh
-cd examples/tool-return
-python3 app.py demo-returns.sqlite staff
-```
-
-Open the printed `127.0.0.1` address and follow the [run guide](examples/tool-return/RUN.en.md). Stop with Ctrl+C. The local file persists. Both automated checks below use temporary databases. Keep assertions enabled.
-
-| Command | Coverage and last line |
-| --- | --- |
-| `python3 -B test_pilot.py --api-only` | API, SQLite, retries, permissions and rollback with the standard library. `PASS: API/DB only, browser not run` |
-| `python3 -B test_pilot.py` | Adds keyboard input, a narrow screen, a new session and recovery with Playwright and Chromium. `PASS: browser + API/DB` |
-
-Two concurrent requests yielded HTTP 201 and 200 with one record. A read-only role received HTTP 403 and wrote zero records. All three test records survived rollback to v1. Retrying on v2 created no duplicate.
-
-[Test plan](examples/tool-return/PLAN.en.md) · [Page](examples/tool-return/index.html) · [Server](examples/tool-return/app.py) · [Checks](examples/tool-return/test_pilot.py)
+</details>
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff). Include the [release](https://github.com/lilinping/ai-native-development-workflow/releases) or the commit from `git rev-parse HEAD`. For local regression results, link the [acceptance plan](examples/tool-return/PLAN.en.md) at that revision and name the layers you ran.
+Use [CITATION.cff](CITATION.cff). Include the [release](https://github.com/lilinping/ai-native-development-workflow/releases) or the commit from `git rev-parse HEAD` and describe the feature and environment you tested.
