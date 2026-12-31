@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [Detailed guide](README.en.md) · [Local walkthrough](examples/tool-return/RUN.en.md) · [MIT](LICENSE)
 
-A volunteer returns the drill marked **T-04**. The server records it, but the confirmation and the next status check both fail. What should the volunteer do now?
+**AI Native Development Workflow is a skill that helps your coding assistant turn a product idea into a feature you can ship.** It starts with what a user needs to do. The assistant builds the page and API, then traces a real user action through the code to the database. Before release, it checks that the refreshed page shows the saved result.
 
-This repository contains one coding-agent skill and a working example. The skill starts with an outcome someone can verify. In this case, the volunteer can check the original return without submitting it again, and the next volunteer sees the drill available after reopening the page.
+**Example from a tool library.** A volunteer marks drill **T-04** as returned. The server saves the return, but both the confirmation and the first status check fail. The volunteer can check again without submitting another return. After a refresh the drill shows as available, and the database holds one receipt.
 
 ## Try the tool counter
 
