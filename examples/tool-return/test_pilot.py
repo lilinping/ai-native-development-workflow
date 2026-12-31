@@ -100,6 +100,29 @@ with tempfile.TemporaryDirectory() as d:
    assert observed==[201] and rows()==all_rows
    print('server committed then response dropped: recovered by GET',observed,'DB',rows())
    page.close()
+ if not api_only:
+  # Exercise a second failure after the write. Recovery must issue only GET.
+  original=db;db=tmp/'unknown.db'
+  with serve('v2') as url:
+   page=browser.new_page(viewport={'width':375,'height':620})
+   page.set_default_timeout(4500)
+   page.goto(url);page.get_by_role('searchbox').fill('T-04')
+   submit=page.get_by_role('button',name='标记归还')
+   expect(submit).to_be_visible()
+   writes=[]
+   def drop_saved(route):
+    writes.append(route.fetch().status);route.abort()
+   page.route(f'**{return_path(drill)}',drop_saved)
+   page.route('**/api/loans',lambda route:route.abort(),times=1)
+   submit.click()
+   expect(page.get_by_role('status')).to_contain_text('结果未知')
+   expect(submit).to_be_disabled()
+   page.get_by_role('button',name='只查归还结果').click()
+   expect(page.get_by_role('article')).to_contain_text('已归还 · 可借')
+   assert writes==[201] and rows()==[(drill,)]
+   print('lost write reply and first GET, read-only recheck, one receipt')
+   page.close()
+  db=original
  with serve('v1') as url:
   assert req(url,return_path(drill),'PUT')[0]==404
   assert all(loan(url,code)['returned']==1 for code in ('T-03','T-04','T-05')) and rows()==all_rows

@@ -20,3 +20,5 @@ Open the printed loopback URL. The UI labels are Simplified Chinese: find asset 
 
 ## Optional browser test
 Install or use an existing Python Playwright and matching supported Chromium in your test environment. If needed, set CHROMIUM to a working Chromium executable. Run `python3 test_pilot.py` for narrow layout, keyboard, refresh/new context and server-committed/response-dropped recovery checks where the browser runtime is available. API-only success is not evidence for browser success.
+
+The browser check also drops both the response after a committed return and the next GET. It checks that “标记归还” is disabled while the outcome is unknown. “只查归还结果” then reads the original loan and confirms the single receipt. [See the two screen states](../../README.md#try-the-tool-counter).

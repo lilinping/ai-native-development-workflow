@@ -45,3 +45,5 @@ python3 test_pilot.py --api-only
 ```
 
 Expected final line: `PASS: API/DB only, browser not run`. It verifies persisted readback, retries, concurrent requests and local rollback. It uses synthetic data and binds to loopback. The optional browser layer has separate requirements and the demo UI is in Simplified Chinese. A successful demo does not claim production validation, real mini-app device coverage, or automatic skill activation.
+
+The [two screen states](README.md#try-the-tool-counter) show how the example handles a second failure. If the first read after saving also fails, a volunteer can check again without sending another write.

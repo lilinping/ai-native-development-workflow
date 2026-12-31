@@ -1,41 +1,48 @@
 # AI Native Development Workflow
 
-[简体中文](README.zh-CN.md) · [Detailed guide](README.en.md) · [Skill instructions](SKILL.md) · [Tool-return example](examples/tool-return/RUN.en.md) · [MIT license](LICENSE)
+[简体中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [Detailed guide](README.en.md) · [Local walkthrough](examples/tool-return/RUN.en.md) · [MIT](LICENSE)
 
-A volunteer returns a tool, the request times out, and they try again. **Can the next volunteer see that the tool is available, with exactly one return on record?**
+A volunteer returns the drill marked **T-04**. The server records it, but the confirmation and the next status check both fail. What should the volunteer do now?
 
-Give `ai-native-development-workflow` a user action, the starting project and a test environment. The skill guides a coding agent through the interface, API and stored result. Ask for a working change, evidence from the same version, and a way back if the release fails.
+This repository contains one coding-agent skill and a working example. The skill starts with an outcome someone can verify. In this case, the volunteer can check the original return without submitting it again, and the next volunteer sees the drill available after reopening the page.
 
-## A release you can reproduce
+## Try the tool counter
 
-From the repository root, use Python 3.10+ with SQLite. The pilot runs a local API on loopback with disposable data.
+From the repository root, use Python 3.10 or newer with SQLite. Choose a **new** database filename.
 
 ```sh
 cd examples/tool-return
-python3 -B test_pilot.py --api-only
+python3 app.py demo-returns.sqlite staff
 ```
 
-The last line should read `PASS: API/DB only, browser not run`.
+Open the printed `127.0.0.1` address. Search for `T-04`, select **标记归还** (mark returned), then refresh. **已归还 · 可借** means the drill is available. Stop the server with Ctrl+C. This is a local, fictional inventory. Roles are process arguments and the file persists between starts. Keep real data out of it.
 
-| What the pilot tries | What to check |
+| After the reply and first lookup are lost | After a successful read-only check |
 | --- | --- |
-| A volunteer returns a borrowed tool | A fresh read shows the saved change |
-| Two requests race to return the same tool | One request gets `201`, the other `200`. One return is recorded |
-| A viewer tries to write | The API returns `403` and stores zero returns in the viewer database |
-| The operator rolls back to the read-only version | All three recorded returns survive |
+| <img src="docs/check-return.png" alt="T-04 has an unknown result and a button to check it without submitting again" width="270"> | <img src="docs/return-saved.png" alt="T-04 is available after the server confirms the return" width="270"> |
 
-The [plan](examples/tool-return/PLAN.en.md) compares two designs. The [run guide](examples/tool-return/RUN.en.md) covers the optional browser check and its dependencies. The demo interface is in Simplified Chinese. Leave Python assertions enabled. Use only a fresh database for manual tests. The command above checks the API and database only.
+**只查归还结果** reads the loan again. During the outage the page disables further returns. On recovery it matches the loan ID and tool code, shows the saved state and keeps a single receipt. The screenshots use a 375-pixel browser viewport and the included demonstration data.
 
-## Can you still tap the same spot?
+<a id="a-release-you-can-reproduce"></a>
+<a id="4-try-the-runnable-example"></a>
+<a id="what-developers-can-verify-today"></a>
+## Reproduce the failure and rollback
 
-A passing API test cannot catch a button moving under someone's finger. In a separate local Chrome touch simulation at 320 × 480, the tester recorded the center of **Check answer**, typed, then tapped those original coordinates. Looking up the button by its label again would have hidden the problem.
+From `examples/tool-return`, run the check that fits your environment. Both commands use temporary databases. Keep Python assertions enabled.
 
-| After typing | Button movement | Result at the original point |
-| --- | ---: | --- |
-| Instructions disappear | 30.25 CSS px up | A hint is recorded |
-| Instructions stay visible | 0 CSS px | Answer review opens |
+| Command | What it exercises | Last line |
+| --- | --- | --- |
+| `python3 -B test_pilot.py --api-only` | Local API, SQLite, retries, permissions and rollback, using the standard library | `PASS: API/DB only, browser not run` |
+| `python3 -B test_pilot.py` | The same layers plus keyboard entry, a narrow browser, a new session, lost replies and the read-only recovery button. Requires Python Playwright and Chromium | `PASS: browser + API/DB` |
 
-![The original tap records a hint before the fix and opens answer review afterward.](docs/same-tap-en.gif)
+The [plan](examples/tool-return/PLAN.en.md) compares search with scanning and defines the API. The [run guide](examples/tool-return/RUN.en.md) explains browser setup. You can inspect the [page](examples/tool-return/index.html), [server](examples/tool-return/app.py) and [checks](examples/tool-return/test_pilot.py) together.
+
+| Failure | Evidence to look for |
+| --- | --- |
+| The server commits, then the response vanishes | A fresh GET shows the return. If that GET also fails, the next check issues only a GET |
+| Two requests race for one loan | HTTP 201 and 200 with one receipt for that loan |
+| A viewer attempts a return | HTTP 403 and zero receipts in the viewer database |
+| The operator switches back to read-only v1 | All three returns remain readable. A retry on v2 adds no new record |
 
 ## 1. Install or reference the skill
 
@@ -43,59 +50,42 @@ A passing API test cannot catch a button moving under someone's finger. In a sep
 git clone https://github.com/lilinping/ai-native-development-workflow.git
 ```
 
-Place the folder in your host's configured skills directory. A ZIP download may need renaming. Check for a single `<skills-dir>/ai-native-development-workflow/SKILL.md`. You can also give the agent the path to [SKILL.md](SKILL.md) directly. Ask it to read the file and the relevant guide. Automatic discovery depends on the host.
+Point your coding agent at [SKILL.md](SKILL.md) or place the folder under its configured skills directory. Check for exactly one level of `ai-native-development-workflow/SKILL.md`. Skill discovery depends on your host. The example also runs independently.
 
 ## 2. Give the agent four inputs
 
-| Input | Example |
-| --- | --- |
-| User and success condition | A volunteer can confirm a return after refresh |
-| Starting point | The existing loans route, its version and any work to keep |
-| Permitted environment | An isolated database and preview, with no production deployment |
-| Handoff | A tested change, failure and retry checks, version, rollback and open questions |
+Specify the user outcome, starting project and version, permitted environment, and evidence required for handoff. Try this request in an isolated checkout.
 
-> Read `ai-native-development-workflow/SKILL.md`. Build a local tool-return flow for volunteers in an isolated workspace. Compare two ways to find the loan. Implement one path from search through return and refresh. Show that repeated requests create one record. Give me the run commands, the evidence and the rollback procedure. Keep this local.
-
-For an existing bug, name the failing route and ask for the smallest fix that passes a reproduction. Keep unrelated work intact.
+> Read `ai-native-development-workflow/SKILL.md`. A volunteer needs to confirm a return after the connection drops. Start with the tool-return example. Keep it local and preserve existing work. Reproduce a lost write response and failed readback. Show the recovery in a narrow browser, the final SQLite receipt count and how to roll back.
 
 ## 3. Know what to expect
 
-This repository ships one skill. Choose a guide for the next decision.
-
-| Situation | Guide | Evidence to ask for |
+| Decision | Guide | Evidence to ask for |
 | --- | --- | --- |
-| A new product | [Zero to one](references/zero-to-one.en.md) | User evidence or a stated assumption, two designs and a reason to choose one |
-| A feature spans multiple layers | [Feature worksheet](references/work-sheet.en.md) | Route, API contract, permissions, write rules and recovery states |
-| A change is ready to test or release | [Playbook](references/playbook.en.md) | Readback after refresh, retry, exact build and rollback point |
-| A previous fix failed | [Pitfalls](references/pitfalls.en.md) | A regression check that fails on the old behavior |
-| A mini app needs device acceptance | [Host and device checks](references/mini-app.en.md) | Results inside the target host on a device, reported separately from browser emulation |
+| What should we build first? | [Zero to one](references/zero-to-one.en.md) | User evidence or a labeled assumption, two designs and the reason for the choice |
+| What must match across layers? | [Feature worksheet](references/work-sheet.en.md) | UI states, API contract, permissions, durable writes and recovery |
+| Can we ship this change? | [Playbook](references/playbook.en.md) | Fresh readback, exact build and rollback point |
+| Why did the last fix miss it? | [Pitfalls](references/pitfalls.en.md) | A repeatable check that fails on the old behavior |
+| Does it work inside the target mini app? | [Host and device checks](references/mini-app.en.md) | Results from the actual host and device, separated from browser emulation |
 
-<a id="4-try-the-runnable-example"></a>
-<a id="what-developers-can-verify-today"></a>
+## Can you still tap the same spot?
+
+An API check misses a moving button. In a separate 320 × 480 Chrome touch simulation, the tester saved the center of **Check answer**, typed, then tapped the original point. When the instructions disappeared, the button moved up 30.25 CSS pixels and the tap requested a hint. Keeping the instructions in place reduced the movement to zero and opened answer review.
+
+![A fixed tap hits a hint before the layout fix and opens answer review afterward](docs/same-tap-en.gif)
 
 ## What counts as a release?
 
-Use the [local pilot](#a-release-you-can-reproduce) to rehearse a release. For a real deployment, record the authorized target, deployed build, a fresh read from that destination and the rollback point. With preview access alone, report a preview. Keep anything still untested visible.
+The tool counter rehearses a local rollout. Production acceptance needs an authorized destination, the deployed build, a fresh read from that destination and a rollback point. Describe a preview as a preview.
 
 <a id="why-this-project-exists"></a>
 <a id="one-workflow-not-a-skill-stack"></a>
 <a id="how-the-other-capabilities-fit"></a>
-
+<a id="adoption-log--dec-1420-2026"></a>
 ### Reusing a lesson
 
-Start with the project's existing conventions. After a failure, reproduce the problem, change one reusable step and compare both versions under the same conditions. Keep project-specific choices in that project. Retire a rule only after checking its callers, testing the replacement and preserving a rollback.
-
-Optional tools can help with one step. Background UI Workflow checks interface behavior, Codex Latency Doctor investigates delays, and Constructor Lab tracks review decisions and rework. The project's acceptance criteria still govern the release.
-
-<a id="adoption-log--dec-1420-2026"></a>
-
-<details>
-<summary>Scope of the December 14–20, 2026 examples</summary>
-
-SpeakGo contributed development lessons. The SpeakGo Video Workflow handoff was confirmed on December 17. Its existing work predates that handoff, and a first change attributable to this skill was still unverified. No private workflow or materials are included. Count an adoption only after authorized work produces evidence in the original project. Track deployment separately. The tool-return pilot uses a fictional project.
-
-</details>
+Reproduce the failure, change the smallest reusable step, and compare both versions under the same conditions. Keep project-specific choices in the original project. Retire a rule after checking its callers, verifying a replacement and preserving a way back. A handoff alone does not establish adoption or deployment.
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) and include the release tag or `git rev-parse HEAD`. For pilot results, link the [acceptance plan](examples/tool-return/PLAN.en.md) at that revision and name the layers you tested.
+Use [CITATION.cff](CITATION.cff). Include the [release](https://github.com/lilinping/ai-native-development-workflow/releases) or the commit from `git rev-parse HEAD`, link the [acceptance plan](examples/tool-return/PLAN.en.md) at that revision and name the layers you ran.
