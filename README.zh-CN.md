@@ -1,8 +1,17 @@
 # AI Native 产品开发流程
 
-[English](README.md) · [技能入口](SKILL.md) · [英文详解](README.en.md) · [本地操作说明](examples/tool-return/RUN.md) · [MIT 许可证](LICENSE)
+**AI Native 帮编程助手把产品想法做成用户能真正用上的功能。** 从一个具体操作出发，打通页面、接口和数据库，再检查刷新、断网和上线后结果是否仍然正确。
 
-**AI Native 是一项编程助手技能，帮你把产品想法做成可以上线的功能。** 它从用户要完成的操作出发，指导助手实现页面和接口，再顺着一次实际操作核对代码和数据库记录。上线前还要刷新页面，确认用户看到的结果仍然正确。
+[English](README.md) · [运行本地示例](examples/tool-return/RUN.md) · [看手机误触修复前后](docs/same-tap-zh.gif) · [使用技能](SKILL.md)
+
+| 遇到的问题 | AI Native 怎么帮你 |
+| --- | --- |
+| 只有一个想法，第一版不知做什么 | [选一个用户动作](references/zero-to-one.md)，比较可行的做法，先说清用户做到哪步算成功。 |
+| 页面说保存成功，刷新后内容却没了 | [沿着一次操作](references/work-sheet.md)查页面、接口和数据库，保存后重新打开确认。 |
+| 点完提交就断网，再点怕重复记账 | 先查原来的结果，已经写入就直接显示，避免重复提交。 |
+| 本机跑通，上线后却不能用 | [核对实际发布的版本](references/playbook.md)，在正式入口复验，并保留可恢复的版本。 |
+
+[英文详解](README.en.md) · [发布记录](https://github.com/lilinping/ai-native-development-workflow/releases) · [MIT 许可证](LICENSE)
 
 **以工具借还站为例。** 志愿者把 **T-04 电钻**标记为已归还。服务器已经记账，提交回执和第一次查询却接连失败。志愿者可以只查结果，无需再提交。刷新后，页面显示电钻可借，数据库里也只有一条归还记录。
 

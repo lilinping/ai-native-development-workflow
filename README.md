@@ -1,8 +1,17 @@
 # AI Native Development Workflow
 
-[简体中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [Detailed guide](README.en.md) · [Local walkthrough](examples/tool-return/RUN.en.md) · [MIT](LICENSE)
+**AI Native helps a coding assistant turn a product idea into a feature people can use.** It connects the screen, the API and the database, then checks what a user sees after a refresh or a lost connection.
 
-**AI Native Development Workflow is a skill that helps your coding assistant turn a product idea into a feature you can ship.** It starts with what a user needs to do. The assistant builds the page and API, then traces a real user action through the code to the database. Before release, it checks that the refreshed page shows the saved result.
+[简体中文](README.zh-CN.md) · [Try the local app](examples/tool-return/RUN.en.md) · [See a mobile fix](docs/same-tap-en.gif) · [Use the skill](SKILL.md)
+
+| What goes wrong | How the skill helps |
+| --- | --- |
+| The request is too vague to build. | [Choose one user action](references/zero-to-one.en.md), compare designs and agree on what a successful result looks like. |
+| A button says “Saved” but the change disappears. | [Trace the action](references/work-sheet.en.md) from the page to the stored record and check it again after a reload. |
+| The connection drops just after submission. | Check the existing record before retrying so a second click cannot create a duplicate. |
+| A change works locally but breaks after release. | [Check the deployed version](references/playbook.en.md) and keep a known working version ready to restore. |
+
+[Detailed guide](README.en.md) · [Release history](https://github.com/lilinping/ai-native-development-workflow/releases) · [MIT license](LICENSE)
 
 **Example from a tool library.** A volunteer marks drill **T-04** as returned. The server saves the return, but both the confirmation and the first status check fail. The volunteer can check again without submitting another return. After a refresh the drill shows as available, and the database holds one receipt.
 
